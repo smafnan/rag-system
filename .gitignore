@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Model caches (sentence-transformers / HF download at runtime)
+.cache/
+
+# corpus, eval set, and reports/metrics.json ARE committed.

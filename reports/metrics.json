@@ -1,0 +1,125 @@
+{
+  "baseline_unigram": {
+    "1": {
+      "k": 1,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.85,
+      "n_questions": 20,
+      "n_failures": 3
+    },
+    "3": {
+      "k": 3,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.3167,
+      "n_questions": 20,
+      "n_failures": 3
+    },
+    "5": {
+      "k": 5,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.19,
+      "n_questions": 20,
+      "n_failures": 3
+    }
+  },
+  "improved_bigram": {
+    "1": {
+      "k": 1,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.85,
+      "n_questions": 20,
+      "n_failures": 3
+    },
+    "3": {
+      "k": 3,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.3167,
+      "n_questions": 20,
+      "n_failures": 3
+    },
+    "5": {
+      "k": 5,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.19,
+      "n_questions": 20,
+      "n_failures": 3
+    }
+  },
+  "baseline_failures_at_3": [
+    {
+      "question": "What is the biggest planet?",
+      "expected": [
+        "jupiter"
+      ],
+      "retrieved": [
+        "pluto",
+        "venus",
+        "mars"
+      ]
+    },
+    {
+      "question": "Which planet has the most famous rings?",
+      "expected": [
+        "saturn"
+      ],
+      "retrieved": [
+        "jupiter",
+        "pluto",
+        "venus"
+      ]
+    },
+    {
+      "question": "Which planet rotates on its side?",
+      "expected": [
+        "uranus"
+      ],
+      "retrieved": [
+        "venus",
+        "pluto",
+        "mars"
+      ]
+    }
+  ],
+  "semantic": {
+    "1": {
+      "k": 1,
+      "recall_at_k": 0.85,
+      "mrr_at_k": 0.85,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.85,
+      "n_questions": 20,
+      "n_failures": 3
+    },
+    "3": {
+      "k": 3,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.9167,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.3667,
+      "n_questions": 20,
+      "n_failures": 0
+    },
+    "5": {
+      "k": 5,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.9167,
+      "hit_at_1": 0.85,
+      "precision_at_k": 0.22,
+      "n_questions": 20,
+      "n_failures": 0
+    }
+  },
+  "semantic_failures_at_3": []
+}

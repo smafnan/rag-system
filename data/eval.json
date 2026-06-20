@@ -1,0 +1,22 @@
+[
+  {"question": "Which planet is closest to the Sun?", "relevant": ["mercury"]},
+  {"question": "What is the hottest planet in the solar system?", "relevant": ["venus"]},
+  {"question": "Why is Venus so hot?", "relevant": ["venus"]},
+  {"question": "Which planet is known as the Red Planet?", "relevant": ["mars"]},
+  {"question": "Where is the tallest volcano in the solar system?", "relevant": ["mars"]},
+  {"question": "What is the biggest planet?", "relevant": ["jupiter"]},
+  {"question": "What is the Great Red Spot?", "relevant": ["jupiter"]},
+  {"question": "Which planet has the most famous rings?", "relevant": ["saturn"]},
+  {"question": "Which planet rotates on its side?", "relevant": ["uranus"]},
+  {"question": "Which planet has the fastest winds?", "relevant": ["neptune"]},
+  {"question": "How does the Sun produce energy?", "relevant": ["sun"]},
+  {"question": "What causes the ocean tides on Earth?", "relevant": ["tides", "moon"]},
+  {"question": "Why was Pluto no longer called a planet?", "relevant": ["pluto"]},
+  {"question": "What lies between Mars and Jupiter?", "relevant": ["asteroid_belt"]},
+  {"question": "Why does a comet's tail point away from the Sun?", "relevant": ["comets"]},
+  {"question": "What keeps the planets in orbit around the Sun?", "relevant": ["gravity", "sun"]},
+  {"question": "How many Earth days is a year on the innermost planet?", "relevant": ["mercury"]},
+  {"question": "Which moon has lakes of liquid methane?", "relevant": ["saturn"]},
+  {"question": "What galaxy is our solar system part of?", "relevant": ["galaxy"]},
+  {"question": "What is at the center of the Milky Way?", "relevant": ["galaxy"]}
+]
