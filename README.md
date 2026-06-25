@@ -21,6 +21,21 @@ pytest -q                                                    # 12 tests
 
 ---
 
+## 🖥️ Web UI (React + Tailwind + FastAPI)
+
+A retrieval explorer ships with the project: search the knowledge base and **toggle
+between the lexical (TF-IDF) and semantic retrievers** to watch the results — and
+the **Recall@3** badge (85% lexical vs 100% semantic) — change live. Try "biggest
+planet": lexical misses Jupiter (the doc says "largest"); semantic finds it.
+
+```bash
+pip install -e ".[web]"           # lexical works offline
+pip install -e ".[semantic]"      # enable the semantic toggle (downloads a model)
+uvicorn api:app --reload          # open http://localhost:8000
+```
+
+The committed `web/dist` means `uvicorn api:app` works straight from a clone.
+
 ## The result: measure, then improve (the "Done when")
 
 Evaluated on a labelled set of 20 questions (`data/eval.json`) against a

@@ -16,4 +16,8 @@ Thumbs.db
 # Model caches (sentence-transformers / HF download at runtime)
 .cache/
 
+# Frontend deps (web/dist IS committed so the app runs from a clone)
+web/node_modules/
+web/.vite/
+
 # corpus, eval set, and reports/metrics.json ARE committed.
