@@ -1,0 +1,15 @@
+# Core (offline TF-IDF pipeline + CLI). Mirrors [project.dependencies] in pyproject.toml.
+# Prefer `pip install -e ".[dev]"` (pyproject.toml) for development; this file is
+# provided for tools that expect a plain requirements.txt.
+scikit-learn>=1.3
+numpy>=1.24
+
+# Optional: semantic embeddings (adds ~90MB model download on first run).
+# sentence-transformers>=2.2
+
+# Optional: web UI backend (FastAPI + Uvicorn serve web/dist).
+# fastapi>=0.110
+# uvicorn[standard]>=0.27
+
+# Optional: run the test suite.
+# pytest>=7.4
