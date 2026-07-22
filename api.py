@@ -10,6 +10,7 @@ Run:  uvicorn api:app --reload  →  http://localhost:8000
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -17,12 +18,22 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from src.rag import VectorStore, chunk_corpus, evaluate, get_embedder
+from rag import VectorStore, chunk_corpus, evaluate, get_embedder
 
 ROOT = Path(__file__).resolve().parent
 
+# Allowed origins for the web UI, comma-separated via ALLOWED_ORIGINS. Defaults
+# to the Vite dev server and the FastAPI-served build, so local dev works with
+# no env set.
+_DEFAULT_ORIGINS = "http://localhost:5173,http://localhost:8000"
+_allowed_origins = [
+    o.strip()
+    for o in os.environ.get("ALLOWED_ORIGINS", _DEFAULT_ORIGINS).split(",")
+    if o.strip()
+]
+
 app = FastAPI(title="RAG Search API", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"],
+app.add_middleware(CORSMiddleware, allow_origins=_allowed_origins, allow_methods=["*"],
                    allow_headers=["*"])
 
 _corpus = json.loads((ROOT / "data" / "corpus.json").read_text(encoding="utf-8"))

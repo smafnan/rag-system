@@ -15,7 +15,7 @@ import argparse
 import json
 from pathlib import Path
 
-from src.rag import VectorStore, chunk_corpus, evaluate, get_embedder
+from rag import VectorStore, chunk_corpus, evaluate, get_embedder
 
 DATA = Path("data")
 REPORTS = Path("reports")

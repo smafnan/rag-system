@@ -16,11 +16,14 @@ dependencies = ["scikit-learn>=1.3", "numpy>=1.24"]
 [project.optional-dependencies]
 semantic = ["sentence-transformers>=2.2"]
 web = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
-dev = ["pytest>=7.4"]
+dev = ["pytest>=7.4", "httpx>=0.27", "rag-system[web]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+rag = ["py.typed"]
+
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]

@@ -53,7 +53,7 @@ pip install -e ".[semantic]"     # optional: semantic embeddings (downloads a mo
 
 python rag_cli.py query "Which planet is the Red Planet?"   # retrieve evidence
 python rag_cli.py eval                                       # the numbers + ablation
-pytest -q                                                    # 12 tests
+pytest -q                                                    # 22 tests
 ```
 
 ### Web UI (React + Tailwind + FastAPI)
@@ -71,6 +71,15 @@ uvicorn api:app --reload          # open http://localhost:8000
 
 The committed `web/dist` means `uvicorn api:app` works straight from a clone
 — no `npm run build` required.
+
+**CORS**: the API allows the Vite dev server and the FastAPI-served build by
+default (`http://localhost:5173`, `http://localhost:8000`) — no env needed for
+local dev. To allow other origins (e.g. a deployed frontend), set
+`ALLOWED_ORIGINS` to a comma-separated list:
+
+```bash
+ALLOWED_ORIGINS="https://my-frontend.example.com,http://localhost:5173" uvicorn api:app
+```
 
 ## The result: measure, then improve (the "Done when")
 
@@ -124,7 +133,7 @@ web/                # React + Tailwind retrieval explorer (source + built dist/)
 data/corpus.json    # 16-doc knowledge base (solar system)
 data/eval.json      # 20 labelled (question -> relevant doc) pairs
 reports/metrics.json # output of `rag_cli.py eval`, committed for reproducibility
-tests/              # 12 tests
+tests/              # 22 tests: pipeline + evaluation, API (TestClient), CLI
 ```
 
 ## Key design decisions
@@ -160,22 +169,29 @@ The system declines to answer rather than guess.
   (FAISS/Chroma) for a large corpus.
 - Semantic embeddings use `sentence-transformers` (`all-MiniLM-L6-v2`), which
   downloads ~90 MB on first run and has no CLI/env override for the model name.
-- The web API has no auth and permissive CORS (`allow_origins=["*"]`) — fine
-  for a local demo, not for a public deployment.
-- No CI workflow runs the test suite automatically yet.
-- The `src.rag` (CLI/API) vs `rag` (tests) import paths both work but are not
-  unified onto the single installed package name.
+- The web API has no auth. CORS defaults to localhost origins only
+  (configurable via `ALLOWED_ORIGINS`) — fine for a local demo/small
+  deployment, not a substitute for real auth on a public deployment.
+- A lightweight cross-encoder reranking pass on top of retrieval was
+  considered but not added: semantic retrieval already reaches recall@3 =
+  1.000 on this eval set, leaving no measurable gap for a reranker to close
+  here — it would add a second model download without a provable win on this
+  corpus.
 
 ## Roadmap
 
-- [ ] Add a GitHub Actions workflow to run `pytest -q` on push/PR.
-- [ ] Add API-layer tests (FastAPI `TestClient`) and a CLI smoke test.
+- [x] Add a GitHub Actions workflow to run `pytest -q` on push/PR.
+- [x] Add API-layer tests (FastAPI `TestClient`) and a CLI smoke test.
+- [x] Make API CORS origins configurable via an environment variable
+      (`ALLOWED_ORIGINS`).
 - [ ] Grow the eval set and/or add bootstrap confidence intervals around
       recall@k so the numbers are defensible at scale.
-- [ ] Make the sentence-transformer model name and API CORS origins
-      configurable via environment variables.
+- [ ] Make the sentence-transformer model name configurable via an
+      environment variable.
 - [ ] Swap the brute-force store for FAISS/Chroma behind the same
       `index`/`search` interface once the corpus grows past toy scale.
+- [ ] Add a cross-encoder reranking pass behind a flag once the eval set is
+      large/hard enough to show a measurable recall/MRR gap for it to close.
 
 ## Notes
 
